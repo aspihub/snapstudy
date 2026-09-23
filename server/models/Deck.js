@@ -5,10 +5,32 @@ const deckSchema = mongoose.Schema({
     type: String,
     required: true,
   },
+  summary: {
+    type: String,
+    default: '',
+  },
   flashcards: [
     {
-      question: String,
-      answer: String,
+      question: {
+        type: String,
+        required: true,
+      },
+      answer: {
+        type: String,
+        required: true,
+      },
+      explanation: {
+        type: String,
+        default: '',
+      },
+      category: {
+        type: String,
+        default: 'Core Concept',
+      },
+      difficulty: {
+        type: String,
+        default: 'medium',
+      },
     },
   ],
   createdAt: {
